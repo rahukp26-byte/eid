@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<title>Eid Poster Generator</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+text-align:center;
+font-family:sans-serif;
+background:#eeeeee;
+}
+
+/* Poster Area */
+
+#poster{
+
+width:360px;
+height:640px;
+
+margin:auto;
+
+background:url("eid_backgroud.png");
+background-size:cover;
+background-position:center;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+/* Photo Frame */
+
+#photoFrame{
+
+position:absolute;
+
+bottom:120px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:200px;
+height:300px;
+
+border-radius:20px;
+
+overflow:hidden;
+
+}
+
+/* Uploaded Photo */
+
+#photoFrame img{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+}
+
+/* Buttons */
+
+input{
+margin-top:20px;
+}
+
+button{
+
+padding:12px 20px;
+
+background:black;
+color:white;
+
+border:none;
+border-radius:6px;
+
+margin-top:10px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h3>📷 നിങ്ങളുടെ ഫോട്ടോ Upload ചെയ്യുക</h3>
+
+<div id="poster">
+
+<div id="photoFrame">
+<img id="output">
+</div>
+
+</div>
+
+<input type="file" accept="image/*" onchange="loadPhoto(event)">
+
+<br>
+
+<button onclick="downloadPoster()">Poster Download</button>
+
+<script>
+
+function loadPhoto(event){
+
+var image=document.getElementById("output");
+
+image.src=URL.createObjectURL(event.target.files[0]);
+
+}
+
+function downloadPoster(){
+
+html2canvas(document.querySelector("#poster")).then(canvas=>{
+
+var link=document.createElement("a");
+
+link.download="eid-poster.png";
+
+link.href=canvas.toDataURL();
+
+link.click();
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
